@@ -1,0 +1,52 @@
+========================================================================
+ Lite attention benchmark
+========================================================================
+ image    : E:\desktop\“ü—Í‰æ‘œ.png  (3872x5511 -> 858x1222)
+ preset   : TextErase
+ warmup   : 1    runs(avg over): 3
+ modes    : torch, sdpa, xformers, flash
+
+--- mode=torch ---
+  mode=torch setup=35.111s width=858 height=1222 steps=4 cfg=1.0 dit=qwen_image_edit_2511_bf16.safetensors te=qwen_2.5_vl_7b.safetensors
+  mode=torch warmup encode=2.510s sample=23.176s decode=6.808s total=32.495s shape=(1, 1, 1216, 856, 3)
+  mode=torch run=1 encode=6.831s sample=17.381s decode=4.204s total=28.416s shape=(1, 1, 1216, 856, 3)
+  mode=torch run=2 encode=5.542s sample=16.579s decode=4.019s total=26.140s shape=(1, 1, 1216, 856, 3)
+  mode=torch run=3 encode=5.349s sample=16.193s decode=3.945s total=25.488s shape=(1, 1, 1216, 856, 3)
+  mode=torch avg_encode=5.907s avg_sample=16.718s avg_decode=4.056s avg_total=26.681s runs=3
+
+--- mode=sdpa ---
+  mode=sdpa setup=41.928s width=858 height=1222 steps=4 cfg=1.0 dit=qwen_image_edit_2511_bf16.safetensors te=qwen_2.5_vl_7b.safetensors
+  mode=sdpa warmup encode=2.493s sample=22.355s decode=5.750s total=30.598s shape=(1, 1, 1216, 856, 3)
+  mode=sdpa run=1 encode=7.093s sample=17.702s decode=4.418s total=29.213s shape=(1, 1, 1216, 856, 3)
+  mode=sdpa run=2 encode=5.422s sample=16.887s decode=4.082s total=26.391s shape=(1, 1, 1216, 856, 3)
+  mode=sdpa run=3 encode=5.395s sample=16.531s decode=4.586s total=26.512s shape=(1, 1, 1216, 856, 3)
+  mode=sdpa avg_encode=5.970s avg_sample=17.040s avg_decode=4.362s avg_total=27.372s runs=3
+
+--- mode=xformers ---
+  mode=xformers setup=41.791s width=858 height=1222 steps=4 cfg=1.0 dit=qwen_image_edit_2511_bf16.safetensors te=qwen_2.5_vl_7b.safetensors
+  mode=xformers warmup encode=2.638s sample=22.022s decode=6.397s total=31.057s shape=(1, 1, 1216, 856, 3)
+  mode=xformers run=1 encode=6.778s sample=16.762s decode=4.227s total=27.767s shape=(1, 1, 1216, 856, 3)
+  mode=xformers run=2 encode=5.187s sample=16.299s decode=3.791s total=25.278s shape=(1, 1, 1216, 856, 3)
+  mode=xformers run=3 encode=5.223s sample=16.086s decode=3.398s total=24.708s shape=(1, 1, 1216, 856, 3)
+  mode=xformers avg_encode=5.730s avg_sample=16.383s avg_decode=3.805s avg_total=25.918s runs=3
+
+--- mode=flash ---
+  mode=flash setup=41.140s width=858 height=1222 steps=4 cfg=1.0 dit=qwen_image_edit_2511_bf16.safetensors te=qwen_2.5_vl_7b.safetensors
+  mode=flash warmup encode=2.416s sample=20.737s decode=5.137s total=28.290s shape=(1, 1, 1216, 856, 3)
+  mode=flash run=1 encode=6.524s sample=16.776s decode=4.206s total=27.506s shape=(1, 1, 1216, 856, 3)
+  mode=flash run=2 encode=5.300s sample=16.307s decode=3.846s total=25.452s shape=(1, 1, 1216, 856, 3)
+  mode=flash run=3 encode=5.410s sample=16.230s decode=3.703s total=25.344s shape=(1, 1, 1216, 856, 3)
+  mode=flash avg_encode=5.744s avg_sample=16.438s avg_decode=3.918s avg_total=26.101s runs=3
+
+========================================================================
+ Summary
+========================================================================
+mode          encode (s)    sample (s)    decode (s)     total (s)
+------------------------------------------------------------------
+xformers           5.730        16.383         3.805        25.918
+flash              5.744        16.438         3.918        26.101
+torch              5.907        16.718         4.056        26.681
+sdpa               5.970        17.040         4.362        27.372
+
+Recommended attn_mode = xformers  (avg_total=25.918s)
+  (0.7% faster than next best 'flash' @ 26.101s)

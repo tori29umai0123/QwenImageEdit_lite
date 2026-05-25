@@ -1,0 +1,6 @@
+* text=auto
+
+*.md text working-tree-encoding=UTF-8 eol=lf
+*.ini text working-tree-encoding=UTF-8 eol=lf
+*.toml text working-tree-encoding=UTF-8 eol=lf
+*.py text working-tree-encoding=UTF-8 eol=lf

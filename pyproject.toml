@@ -1,0 +1,83 @@
+[project]
+name = "qwen-image-edit-lite"
+version = "0.1.0"
+description = "Minimal Qwen Image Edit 2511 WebUI built on bundled ComfyUI runtime code"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "accelerate==1.6.0",
+    "aiohttp>=3.11.8",
+    "alembic",
+    "av==14.0.1",
+    "blake3",
+    "bitsandbytes",
+    "comfy-aimdo>=0.2.12",
+    "comfy-kitchen>=0.2.8",
+    "comfyui-embedded-docs==0.4.3",
+    "comfyui-frontend-package==1.42.8",
+    "comfyui-workflow-templates==0.9.41",
+    "diffusers==0.32.1",
+    "einops==0.7.0",
+    "filelock",
+    "gradio>=5.29.0,<6.0.0",
+    "huggingface-hub==0.34.3",
+    "numpy>=2.1.0,<3.0",
+    "opencv-python==4.10.0.84",
+    "pillow>=11.3.0",
+    "psutil",
+    "pyyaml",
+    "requests",
+    "safetensors==0.5.3",
+    "scipy",
+    "simpleeval>=1.0.0",
+    "SQLAlchemy",
+    "toml==0.10.2",
+    "torchsde",
+    "tqdm==4.67.1",
+    "transformers==4.56.1",
+    "voluptuous==0.15.2",
+    "ftfy==6.3.1",
+    "gguf>=0.13.0",
+    "easydict==1.13",
+    "sentencepiece==0.2.1",
+    "yarl>=1.18.0",
+]
+
+[project.optional-dependencies]
+cu130 = [
+    "torch>=2.9.1",
+    "torchaudio>=2.9.1",
+    "torchvision>=0.24.1",
+    "xformers==0.0.35",
+    "flash-attn==2.8.4; platform_system == 'Windows' or (platform_system == 'Linux' and platform_machine == 'aarch64')",
+    "flash-attn==2.8.3; platform_system == 'Linux' and platform_machine == 'x86_64'",
+]
+
+[project.scripts]
+qwen-edit-lora = "qwen_image_edit_lite.cli:main"
+qwen-edit-webui = "qwen_image_edit_lite.webui:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", extra = "cu130" }]
+torchaudio = [{ index = "pytorch-cu130", extra = "cu130" }]
+torchvision = [{ index = "pytorch-cu130", extra = "cu130" }]
+xformers = [
+    { index = "pytorch-cu130", marker = "platform_system == 'Linux' and platform_machine == 'x86_64'", extra = "cu130" },
+    { url = "https://huggingface.co/datasets/tori29umai/PrecompiledWheels/resolve/main/xformers-0.0.35%2Bcu130.torch2.11-cp313-cp313-win_amd64.whl", marker = "platform_system == 'Windows'", extra = "cu130" },
+    { url = "https://huggingface.co/datasets/tori29umai/PrecompiledWheels/resolve/main/xformers-0.0.35%2Bcu130.torch2.11-cp313-cp313-linux_aarch64.whl", marker = "platform_system == 'Linux' and platform_machine == 'aarch64'", extra = "cu130" },
+]
+flash-attn = [
+    { url = "https://huggingface.co/ussoewwin/Flash-Attention-2_for_Windows/resolve/main/flash_attn-2.8.4%2Bcu130torch2.11.0cxx11abiTRUE-cp313-cp313-win_amd64.whl", marker = "platform_system == 'Windows'", extra = "cu130" },
+    { url = "https://github.com/lesj0610/flash-attention/releases/download/v2.8.3-cu12-torch2.11/flash_attn-2.8.3%2Bcu12torch2.11cxx11abiTRUE-cp313-cp313-linux_x86_64.whl", marker = "platform_system == 'Linux' and platform_machine == 'x86_64'", extra = "cu130" },
+    { url = "https://huggingface.co/datasets/tori29umai/PrecompiledWheels/resolve/main/flash_attn-2.8.4%2Bcu130.torch2.11-cp313-cp313-linux_aarch64.whl", marker = "platform_system == 'Linux' and platform_machine == 'aarch64'", extra = "cu130" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
